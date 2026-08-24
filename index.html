@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Weather Wise - a beginner-friendly weather dashboard using the Open-Meteo API.">
+  <title>Weather Wise | Simple Weather Dashboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <div>
+        <p class="eyebrow">Final Web Project</p>
+        <h1>Weather Wise</h1>
+        <p class="subtitle">Search a city and get a simple weather forecast with a helpful daily tip.</p>
+      </div>
+      <button id="unitButton" class="secondary-button" type="button" aria-label="Switch temperature unit">Show °C</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="search-card" aria-labelledby="searchHeading">
+      <h2 id="searchHeading">Check the weather</h2>
+      <form id="searchForm" class="search-form">
+        <label for="cityInput" class="sr-only">City name</label>
+        <input id="cityInput" type="text" placeholder="Enter a city, such as Jacksonville" autocomplete="off" required>
+        <button type="submit">Search</button>
+      </form>
+      <div id="recentSearches" class="recent-searches" aria-live="polite"></div>
+      <p id="statusMessage" class="status-message" role="status"></p>
+    </section>
+
+    <section id="weatherSection" class="weather-section hidden" aria-live="polite">
+      <div class="current-card">
+        <div>
+          <p class="eyebrow">Current Weather</p>
+          <h2 id="locationName">Location</h2>
+          <p id="currentDescription" class="weather-description">Conditions</p>
+        </div>
+        <div class="current-main">
+          <div id="currentIcon" class="weather-icon" aria-hidden="true">☀️</div>
+          <div>
+            <p id="currentTemp" class="current-temp">--°</p>
+            <p id="feelsLike" class="muted">Feels like --°</p>
+          </div>
+        </div>
+        <div class="weather-details">
+          <div><span>Humidity</span><strong id="humidity">--%</strong></div>
+          <div><span>Wind</span><strong id="wind">-- mph</strong></div>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <p class="eyebrow">WeatherWise Tip</p>
+        <h2>Simple suggestion</h2>
+        <p id="weatherTip">Your tip will appear here after you search.</p>
+      </div>
+
+      <section class="forecast-card" aria-labelledby="forecastHeading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Forecast</p>
+            <h2 id="forecastHeading">Next 5 days</h2>
+          </div>
+        </div>
+        <div id="forecastGrid" class="forecast-grid"></div>
+      </section>
+    </section>
+
+    <section class="about-card">
+      <h2>About this project</h2>
+      <p>WeatherWise is built with HTML, CSS, and JavaScript. It uses the free Open-Meteo geocoding and weather APIs to load real weather data. Recent city searches are saved in your browser using localStorage.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Weather Wise • Final Web Project • Data provided by Open-Meteo</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
